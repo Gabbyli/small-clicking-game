@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicking Game Get 100 Strikes to Win!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+            background: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .score-label {
+            font-size: 1.5em;
+            color: white;
+            margin-bottom: 20px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 40px;
+            font-weight: bold;
+            position: absolute;
+            top: 50px;
+            left: 20px;
+        }
+
+        .click-button {
+            width: 150px;
+            height: 150px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            position: absolute;
+            left: calc(50% - 75px);
+            top: calc(50% - 75px);
+            transform: none;
+        }
+
+        .click-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .click-button:active {
+            transform: scale(0.95);
+        }
+
+        .button-container {
+            margin: 40px 0;
+        }
+
+        .reset-button {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            background: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .reset-button:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .reset-button:active {
+            transform: scale(0.95);
+        }
+
+        .note {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .combo {
+            font-size: 1.5em;
+            color: #ff6b6b;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎮 Clicking Game</h1>
+        <div class="score-label">Score</div>
+        <div class="score-display" id="score">0</div>
+        <div class="button-container">
+            <button class="click-button" id="clickBtn">CLICK!</button>
+        </div>
+        <div class="combo" id="combo"></div>
+        <button class="reset-button" id="resetBtn">Reset Game</button>
+    </div>
+
+    <div class="note">100 strike 1 win</div>
+
+    <script>
+        let score = 0;
+        let clickCount = 0;
+        let comboTimer;
+
+        const scoreDisplay = document.getElementById('score');
+        const clickBtn = document.getElementById('clickBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const comboDisplay = document.getElementById('combo');
+
+        clickBtn.addEventListener('click', function() {
+            score++;
+            clickCount++;
+            scoreDisplay.textContent = score;
+
+            // Move button to random position
+            const buttonWidth = 150;
+            const buttonHeight = 150;
+            const maxX = window.innerWidth - buttonWidth;
+            const maxY = window.innerHeight - buttonHeight;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            clickBtn.style.left = randomX + 'px';
+            clickBtn.style.top = randomY + 'px';
+
+            // Show combo message
+            if (clickCount > 1) {
+                if (clickCount < 100) {
+                    comboDisplay.textContent = 'Combo x' + clickCount + '! 🔥';
+                } else {
+                    comboDisplay.textContent = 'Max Combo x' + clickCount + '! 💥';
+                }
+            }
+
+            // No reset at 100 - combo continues
+
+            // Reset combo after 1 second of no clicks
+            clearTimeout(comboTimer);
+            comboTimer = setTimeout(function() {
+                clickCount = 0;
+                comboDisplay.textContent = '';
+            }, 1000);
+        });
+
+        resetBtn.addEventListener('click', function() {
+            score = 0;
+            clickCount = 0;
+            scoreDisplay.textContent = '0';
+            comboDisplay.textContent = '';
+            clearTimeout(comboTimer);
+        });
+    </script>
+</body>
+</html>
